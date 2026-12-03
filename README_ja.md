@@ -3,7 +3,7 @@
 自分のアプリの中で動く、ベクトル検索のライブラリです。文書や画像の中から、意味の近いものを探します。
 検索サーバーは立てません。データは自分の機械の外に出ません。保存するファイルは暗号化できます。
 
-> このリポジトリは、配布物 (Python の wheel。Linux x86-64、Windows x86-64、macOS) の置き場です。wheel は [Releases](https://github.com/KimYuki3/kci-vec-dist/releases) にあります (最新: [v0.2.24](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.24)。各ファイルの sha256 は release の説明にあります)。ソースは [kci-vec-src](https://github.com/KimYuki3/kci-vec-src) です。
+> このリポジトリは、配布物 (Python の wheel。Linux x86-64、Windows x86-64、macOS) の置き場です。wheel は [Releases](https://github.com/KimYuki3/kci-vec-dist/releases) にあります (最新: [v0.2.26](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.26)。各ファイルの sha256 は release の説明にあります)。ソースは [kci-vec-src](https://github.com/KimYuki3/kci-vec-src) です。
 
 *[English](README.md)*
 
@@ -12,7 +12,7 @@
 | 形 | C のファイル 1 つ (`kci_vec.c` + `kci_vec.h`)。ほかのライブラリに依存しません。Python からも呼べます |
 | 向く場面 | 社内のシステム、手元の端末、製品に組み込む検索。データを外のサービスに預けられない所 |
 | 大きさの目安 | 数万〜数百万件。探すのは 1 次元 1 バイトの行の上です。既定では、上位の候補を正確に比べ直すために float のベクトルも持ちます。`rerank=0` にすると 1 バイトの行だけになり、メモリは float の約 4 分の 1 ですが、取りこぼしが増えます |
-| いまの版 | 0.2.24 (2026-11-30)。版ごとの変更は [配布のページ](https://github.com/KimYuki3/kci-vec-dist/releases)。評価用の配布物 (wheel) は [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
+| いまの版 | 0.2.26 (2026-12-03)。版ごとの変更は [配布のページ](https://github.com/KimYuki3/kci-vec-dist/releases)。評価用の配布物 (wheel) は [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
 | 段階 | 研究段階です。数字はすべて開発者自身の計測で、第三者の確認はまだ受けていません |
 
 ## 最初の 10 分: 文章を入れて、質問する
@@ -54,6 +54,7 @@ ix.save("my_index", key="合言葉")          # 索引も本文も暗号化し�
 | 言葉の一致と合わせて探す | 意味の検索 + 言葉の一致 (BM25 やスパースのモデル)。品番・人名・略語を落とさない | 実験的 |
 | 並べ直しを差し込む | 候補を取り出して、自分の並べ直しのモデルに渡す口 | 実験的 |
 | 同じベクトルをまとめて持つ | 同じ文が何度も入るデータ向け (`kci_vec_set_dedup`) | 安定 |
+| 全部の点の「近い点の一覧」を作る | クラスタリング・UMAP・重複探し向け (`kci_vec.neighbors`、0.2.26 から)。scikit-learn の部品としても使える | 実験的 |
 | PostgreSQL から使う | 拡張 `pg/`。SQL の関数で呼ぶ | 試作 |
 | いくつものプロセスで索引を共有 | 読み取り専用の像を mmap で開く | 安定 |
 
