@@ -3,7 +3,7 @@
 A vector search library that runs inside your own app. It finds the closest matches by meaning among your documents
 or images. There is no search server to run, the data does not leave your machine, and the saved files can be encrypted.
 
-> This repository holds the packages (Python wheels for Linux x86-64, Windows x86-64 and macOS). The wheel is attached to the [releases](https://github.com/KimYuki3/kci-vec-dist/releases) (latest: [v0.2.33](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.33); the sha256 of each file is in the release notes). The source is in [kci-vec-src](https://github.com/KimYuki3/kci-vec-src).
+> This repository holds the packages (Python wheels for Linux x86-64 and arm64, Windows x86-64 and macOS). The wheel is attached to the [releases](https://github.com/KimYuki3/kci-vec-dist/releases) (latest: [v0.2.34](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.34); the sha256 of each file is in the release notes). The source is in [kci-vec-src](https://github.com/KimYuki3/kci-vec-src).
 
 *[日本語](README_ja.md)*
 
@@ -12,7 +12,7 @@ or images. There is no search server to run, the data does not leave your machin
 | Form | One C file (`kci_vec.c` + `kci_vec.h`), no dependencies. Callable from Python |
 | Where it fits | In-house systems, on-device software, search shipped inside a product: places where the data cannot go to an outside service |
 | Size it is meant for | Tens of thousands to a few million items. The search runs on one byte per dimension. By default the float vectors are kept beside them, to score the best candidates exactly; with `rerank=0` only the bytes are kept, about a quarter of the memory of float, at a lower recall |
-| Current version | 0.2.33 (2026-12-07). Changes per version: the [releases page](https://github.com/KimYuki3/kci-vec-dist/releases). The evaluation package (wheel) is in [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
+| Current version | 0.2.34 (2026-12-08). Changes per version: the [releases page](https://github.com/KimYuki3/kci-vec-dist/releases). The evaluation package (wheel) is in [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
 | Stage | Research stage. Every figure was measured by the developer; none has been confirmed by a third party yet |
 
 ## The first ten minutes: put texts in, ask a question
@@ -75,7 +75,7 @@ Stated first. If one of these is you, another tool will suit better.
 - Data with many identical vectors lowers the graph's recall as it is. Use `kci_vec_set_dedup` (since 0.2.8).
 - Files saved from an index with `kci_vec_set_dedup`, or with the memory-first quantized graph (`kci_vec_build_qg_res`), cannot be read by versions up to 0.2.7 (they refuse them).
 - ARM runs mostly the portable C path and is slower than x86.
-- The distributed Python packages (wheels, from 0.2.16): Linux x86-64 (AVX2, AVX-512 where present), Windows x86-64 (AVX2) and macOS (Apple silicon; Intel Macs with AVX2, 2013 and later). The Windows and Intel-Mac packages carry the AVX2 build only. An Intel Mac without AVX2 is not checked for and will crash. The macOS packages were built and tested on hosted build machines, not on a Mac of the author's.
+- The distributed Python packages (wheels, from 0.2.16): Linux x86-64 (AVX2, AVX-512 where present), Linux arm64 (from 0.2.33), Windows x86-64 (AVX2) and macOS (Apple silicon; Intel Macs with AVX2, 2013 and later). The Windows and Intel-Mac packages carry the AVX2 build only. An Intel Mac without AVX2 is not checked for and will crash. The macOS packages were built and tested on hosted build machines, not on a Mac of the author's.
 
 ## Measured results
 
@@ -114,7 +114,7 @@ The VIBE flow (a benchmark on data from current embedding models), k = 100, one 
 ### Install
 
 ```sh
-# Python (Linux x86-64, Windows x86-64, macOS): the distributed package
+# Python (Linux x86-64 and arm64, Windows x86-64, macOS): the distributed package
 pip install kci-vec
 
 # From source

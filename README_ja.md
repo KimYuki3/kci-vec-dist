@@ -3,7 +3,7 @@
 自分のアプリの中で動く、ベクトル検索のライブラリです。文書や画像の中から、意味の近いものを探します。
 検索サーバーは立てません。データは自分の機械の外に出ません。保存するファイルは暗号化できます。
 
-> このリポジトリは、配布物 (Python の wheel。Linux x86-64、Windows x86-64、macOS) の置き場です。wheel は [Releases](https://github.com/KimYuki3/kci-vec-dist/releases) にあります (最新: [v0.2.33](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.33)。各ファイルの sha256 は release の説明にあります)。ソースは [kci-vec-src](https://github.com/KimYuki3/kci-vec-src) です。
+> このリポジトリは、配布物 (Python の wheel。Linux x86-64 と arm64、Windows x86-64、macOS) の置き場です。wheel は [Releases](https://github.com/KimYuki3/kci-vec-dist/releases) にあります (最新: [v0.2.34](https://github.com/KimYuki3/kci-vec-dist/releases/tag/v0.2.34)。各ファイルの sha256 は release の説明にあります)。ソースは [kci-vec-src](https://github.com/KimYuki3/kci-vec-src) です。
 
 *[English](README.md)*
 
@@ -12,7 +12,7 @@
 | 形 | C のファイル 1 つ (`kci_vec.c` + `kci_vec.h`)。ほかのライブラリに依存しません。Python からも呼べます |
 | 向く場面 | 社内のシステム、手元の端末、製品に組み込む検索。データを外のサービスに預けられない所 |
 | 大きさの目安 | 数万〜数百万件。探すのは 1 次元 1 バイトの行の上です。既定では、上位の候補を正確に比べ直すために float のベクトルも持ちます。`rerank=0` にすると 1 バイトの行だけになり、メモリは float の約 4 分の 1 ですが、取りこぼしが増えます |
-| いまの版 | 0.2.33 (2026-12-07)。版ごとの変更は [配布のページ](https://github.com/KimYuki3/kci-vec-dist/releases)。評価用の配布物 (wheel) は [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
+| いまの版 | 0.2.34 (2026-12-08)。版ごとの変更は [配布のページ](https://github.com/KimYuki3/kci-vec-dist/releases)。評価用の配布物 (wheel) は [kci-vec-dist](https://github.com/KimYuki3/kci-vec-dist) |
 | 段階 | 研究段階です。数字はすべて開発者自身の計測で、第三者の確認はまだ受けていません |
 
 ## 最初の 10 分: 文章を入れて、質問する
@@ -75,7 +75,7 @@ ix.save("my_index", key="合言葉")          # 索引も本文も暗号化し�
 - まったく同じベクトルが多いデータは、そのままだとグラフ方式の recall が下がります。`kci_vec_set_dedup` を使ってください (0.2.8 から)。
 - `kci_vec_set_dedup` を指定した索引と、メモリを先にした量子化グラフ (`kci_vec_build_qg_res`) の索引を保存したファイルは、0.2.7 までの版では読めません (読み込みを断ります)。
 - ARM は素の C の道が中心で、x86 より遅くなります。
-- 配っている Python の部品 (wheel、0.2.16 から): Linux x86-64 (AVX2。AVX-512 があれば使う)、Windows x86-64 (AVX2)、macOS (Apple シリコン、AVX2 のある 2013 年以降の Intel の Mac)。Windows と Intel の Mac の部品は AVX2 用の 1 種類だけです。AVX2 の無い Intel の Mac は確かめずに落ちます。macOS の部品は、借りた組み立て用の機械で作って試したもので、手元の Mac では確かめていません。
+- 配っている Python の部品 (wheel、0.2.16 から): Linux x86-64 (AVX2。AVX-512 があれば使う)、Linux arm64 (0.2.33 から)、Windows x86-64 (AVX2)、macOS (Apple シリコン、AVX2 のある 2013 年以降の Intel の Mac)。Windows と Intel の Mac の部品は AVX2 用の 1 種類だけです。AVX2 の無い Intel の Mac は確かめずに落ちます。macOS の部品は、借りた組み立て用の機械で作って試したもので、手元の Mac では確かめていません。
 
 ## 測った結果
 
@@ -114,7 +114,7 @@ VIBE (いまの埋め込みモデルのデータでのベンチマーク) の流
 ### 入れる
 
 ```sh
-# Python (Linux x86-64、Windows x86-64、macOS): 配っている部品
+# Python (Linux x86-64 と arm64、Windows x86-64、macOS): 配っている部品
 pip install kci-vec
 
 # ソースから
